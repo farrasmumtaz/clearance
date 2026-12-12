@@ -5,6 +5,7 @@ import {easeWindow,type Story} from "../motion/choreography";
 import {shots} from "./inspection";
 
 export function StoryCamera({story,detail}:{story:Story;detail:boolean}){
+ const alternate=useMemo(()=>new URLSearchParams(location.search).get("composition")==="elevated",[]);
  const invalidate=useThree(state=>state.invalidate);
  useLayoutEffect(()=>story.motion.subscribe(invalidate),[story.motion,invalidate]);
  const vectors=useMemo(()=>({target:new Vector3(),eye:new Vector3(),scratch:new Vector3()}),[]);
@@ -27,7 +28,8 @@ export function StoryCamera({story,detail}:{story:Story;detail:boolean}){
     const spread=easeWindow(t,0,.57),focus=easeWindow(t,.70,1);
     target.add(scratch.set(-62*spread,18*spread,76*spread)).lerp(scratch.set(20,-8,96),focus);
     eye.set(165+200*Math.sin(Math.PI*spread*.5),190+89*spread,830-20*spread).lerp(scratch.set(535,195,560),focus);
-    span=527+(desktop?273:189)*spread;
+    if (alternate) eye.y += 190 * spread;
+    span=527+(desktop?280:216)*spread;
     span+=(310-span)*focus;
    }else{
     const settle=easeWindow(t,.06,.9);

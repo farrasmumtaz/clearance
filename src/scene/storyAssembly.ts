@@ -16,12 +16,12 @@ export function poseAssembly(h:Hardware,story:Story,frontZ:number,width:number){
  const coolerDepth=h.sink.userData.dimensions[2] as number;
  const fanDepth=front.userData.dimensions[0] as number;
  const boardWidth=main.userData.dimensions[0] as number;
- place(sink,-8*pose.cooler*travel,54*pose.cooler*travel,coolerDepth*.76*pose.cooler*travel);
- place(main,-boardWidth*.14*pose.board*travel,0,30*pose.board*travel);
- for(const memory of modules)place(memory,74*pose.ram*travel,-42*pose.ram*travel,68*pose.ram*travel);
+ place(sink,-48*pose.cooler*travel,63*pose.cooler*travel,coolerDepth*.76*pose.cooler*travel);
+ place(main,-boardWidth*.14*pose.board*travel,-24*pose.board*travel,54*pose.board*travel);
+ for(const memory of modules)place(memory,94*pose.ram*travel,-85*pose.ram*travel,88*pose.ram*travel);
  const fanTravel=(fanDepth+100)*pose.fan*travel;
- place(front,fanTravel,0,frontZ-front.userData.assembled[2]);
- place(clips,fanTravel,0,frontZ-clips.userData.assembled[2]);
+ place(front,fanTravel,30*pose.fan*travel,frontZ-front.userData.assembled[2]);
+ place(clips,fanTravel,30*pose.fan*travel,frontZ-clips.userData.assembled[2]);
  // Clear the fasteners along the side normal before sliding toward the rear.
  const panelNormal=Math.min(1,pose.panel*2);
  const panelSlide=Math.max(0,pose.panel*2-1);
