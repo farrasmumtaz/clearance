@@ -44,54 +44,66 @@ export function LiveStage({
     const slots = Array.from(
       element.querySelectorAll<HTMLElement>("[data-stage]"),
     );
+    let cached: { bounds: Bounds; documentTop: number }[] = [];
+    let dirty = true;
+    let previous: Bounds | undefined;
+    let active = false;
     const update = () => {
-      const main = element.getBoundingClientRect();
-      const middle = innerHeight * 0.52;
-      const candidates = slots
-        .map((slot) => ({ slot, rect: slot.getBoundingClientRect() }))
-        .filter(({ rect }) => rect.bottom > 80 && rect.top < innerHeight)
-        .sort(
-          (a, b) =>
-            Math.abs(a.rect.top + a.rect.height / 2 - middle) -
-            Math.abs(b.rect.top + b.rect.height / 2 - middle),
-        );
-      const match = candidates[0];
-      if (!match) {
-        setBox(undefined);
-        return;
+      frame = 0;
+      if (dirty) {
+        const main = element.getBoundingClientRect();
+        const pageY = scrollY;
+        cached = slots.map((slot) => {
+          const rect = slot.getBoundingClientRect();
+          return {
+            documentTop: rect.top + pageY,
+            bounds: {
+              id: slot.id,
+              top: Math.round(rect.top - main.top),
+              left: Math.round(rect.left - main.left),
+              width: Math.round(rect.width),
+              height: Math.round(rect.height),
+            },
+          };
+        });
+        dirty = false;
       }
-      const { id } = match.slot;
-      const next = {
-        id,
-        top: Math.round(match.rect.top - main.top),
-        left: Math.round(match.rect.left - main.left),
-        width: Math.round(match.rect.width),
-        height: Math.round(match.rect.height),
-      };
-      const same = (old: Bounds | undefined) =>
-        old &&
-        Object.keys(next).every(
-          (k) => old[k as keyof Bounds] === next[k as keyof Bounds],
-        );
-      setBox((old) => (same(old) ? old : next));
-      setLast((old) => (same(old) ? old : next));
+      const middle = scrollY + innerHeight * 0.52;
+      let next: Bounds | undefined;
+      let distance = Infinity;
+      for (const { bounds, documentTop } of cached) {
+        if (documentTop + bounds.height <= scrollY + 80 || documentTop >= scrollY + innerHeight) continue;
+        const score = Math.abs(documentTop + bounds.height / 2 - middle);
+        if (score < distance) {
+          distance = score;
+          next = bounds;
+        }
+      }
+      const old = previous;
+      if (next && old && next.id === old.id && next.top === old.top &&
+          next.left === old.left && next.width === old.width && next.height === old.height) {
+        next = old;
+      }
+      if (next && next !== old) { previous = next; setLast(next); }
+      if (Boolean(next) !== active || (next && next !== old)) setBox(next);
+      active = Boolean(next);
     };
-    const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    };
-    const observer = new ResizeObserver(schedule);
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const measure = () => { dirty = true; schedule(); };
+    const observer = new ResizeObserver(measure);
     observer.observe(element);
     slots.forEach((slot) => observer.observe(slot));
     addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", schedule);
+    addEventListener("resize", measure);
+    document.fonts.addEventListener("loadingdone", measure);
     const timer = setTimeout(schedule, 220);
     return () => {
       clearTimeout(timer);
       cancelAnimationFrame(frame);
       observer.disconnect();
       removeEventListener("scroll", schedule);
-      removeEventListener("resize", schedule);
+      removeEventListener("resize", measure);
+      document.fonts.removeEventListener("loadingdone", measure);
     };
   }, [root]);
 

@@ -7,12 +7,12 @@ import {shots} from "./inspection";
 export function StoryCamera({story,detail}:{story:Story;detail:boolean}){
  const invalidate=useThree(state=>state.invalidate);
  useLayoutEffect(()=>story.motion.subscribe(invalidate),[story.motion,invalidate]);
- const vectors=useMemo(()=>({target:new Vector3(),eye:new Vector3()}),[]);
+ const vectors=useMemo(()=>({target:new Vector3(),eye:new Vector3(),scratch:new Vector3()}),[]);
  useFrame(({camera,size})=>{
   if(!(camera instanceof OrthographicCamera))return;
   const t=story.motion.progress[story.slot]??0;
   const desktop=size.width>=560;
-  const {target,eye}=vectors;
+  const {target,eye,scratch}=vectors;
   let span=400;
   if(story.slot==="hero-model"||story.slot==="anatomy-model"||story.slot==="final-model"){
    const base=shots[story.slot==="hero-model"&&story.panelOpen?"open":"case"];
@@ -21,17 +21,17 @@ export function StoryCamera({story,detail}:{story:Story;detail:boolean}){
    span=base.size;
    if(story.slot==="hero-model"){
     const travel=easeWindow(t,0,1)*(desktop?1:.55);
-    eye.lerp(new Vector3(165,190,830),travel);
+    eye.lerp(scratch.set(165,190,830),travel);
     span-=33*travel;
    }else if(story.slot==="anatomy-model"){
     const spread=easeWindow(t,0,.57),focus=easeWindow(t,.70,1);
-    target.add(new Vector3(-62*spread,18*spread,76*spread)).lerp(new Vector3(20,-8,96),focus);
-    eye.set(365-190*spread,237+42*spread,810).lerp(new Vector3(535,195,560),focus);
+    target.add(scratch.set(-62*spread,18*spread,76*spread)).lerp(scratch.set(20,-8,96),focus);
+    eye.set(365-190*spread,237+42*spread,810).lerp(scratch.set(535,195,560),focus);
     span=560+(desktop?240:156)*spread;
     span+=(310-span)*focus;
    }else{
     const settle=easeWindow(t,.06,.9);
-    target.add(new Vector3(-70,0,60).multiplyScalar(1-settle));
+    target.add(scratch.set(-70,0,60).multiplyScalar(1-settle));
     eye.set(320+135*settle,225,830);
     span=690-120*settle;
    }
