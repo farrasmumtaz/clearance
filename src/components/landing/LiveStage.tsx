@@ -11,6 +11,7 @@ export type Stage = {
   shot: ShotId;
   height: number;
   detail?: boolean;
+  source?: "asus" | "noctua";
   guides?: boolean;
   studio: boolean;
 };
@@ -143,7 +144,7 @@ export function LiveStage({
         guides={Boolean(stage.guides)}
         studio={stage.studio}
         shot={stage.shot}
-        source="both"
+        source={stage.source ?? "both"}
         reset={0}
         allowOrbit={false}
         actionRef={action}

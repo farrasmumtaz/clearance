@@ -73,6 +73,7 @@ export default function Landing({ profile: p }: { profile: Profile }) {
   }, []);
   const [anatomy, setAnatomy] = useState(0);
   const [ram, setRam] = useState<32 | 35>(32);
+  const [source,setSource]=useState<"asus"|"noctua">("noctua");
   const [collision, setCollision] = useState<32 | 35>(35);
   const [last, setLast] = useState<32 | 35>();
   const [closed, setClosed] = useState(false);
@@ -87,6 +88,9 @@ export default function Landing({ profile: p }: { profile: Profile }) {
     return null;
   const asus = p["ap201.cooler_limit_asus"],
     noctua = p["ap201.cooler_limit_noctua"];
+  const active = b[source];
+  const boundary = source === "asus" ? asus.value : noctua.value;
+  const sourceLabel = source === "asus" ? "ASUS" : "Noctua";
   const delta = Math.round((asus.value - noctua.value) * 10) / 10;
   const stages: Record<string, Stage> = {
     "hero-model": { shot: closed ? "case" : "open", height: 32, studio: true },
@@ -105,6 +109,7 @@ export default function Landing({ profile: p }: { profile: Profile }) {
     "collision-model": {
       shot: "assembly",
       height: collision,
+      source,
       detail: true,
       guides: true,
       studio: false,
@@ -285,7 +290,7 @@ export default function Landing({ profile: p }: { profile: Profile }) {
         <section id="data" tabIndex={-1} className="editorial evidence">
           <div className="technical">BUKTI PENGUKURAN</div>
           <h2>
-            {asus.value} <span>≠</span> {noctua.value}
+            {asus.value.toLocaleString("id-ID")} <span>≠</span> {noctua.value.toLocaleString("id-ID")}
           </h2>
           <div className="evidence-body">
             <p>
@@ -340,15 +345,19 @@ export default function Landing({ profile: p }: { profile: Profile }) {
             <div className="technical">
               SIMULASI PANEL SAMPING · RAM {mm(collision)}
             </div>
+            <div className="ram-choice" role="group" aria-label="Sumber batas aktif">
+              <button aria-pressed={source==="asus"} onClick={()=>setSource("asus")}>ASUS</button>
+              <button aria-pressed={source==="noctua"} onClick={()=>setSource("noctua")}>Noctua</button>
+            </div>
             <div aria-live="polite">
-              <h2 className={b.noctua.gap < 0 ? "danger" : ""}>
-                {mm(b.noctua.gap, true).toUpperCase()}
+              <h2 className={active.gap < 0 ? "danger" : ""}>
+                {mm(active.gap, true).toUpperCase()}
               </h2>
-              <h3>{b.noctua.gap < 0 ? "TOO CLOSE." : "ADA CELAH."}</h3>
+              <h3>{active.gap < 0 ? "TOO CLOSE." : "ADA CELAH."}</h3>
               <p>
-                {b.noctua.gap < 0
-                  ? `Dengan RAM ${mm(collision)}, tinggi efektif pendingin mencapai ${mm(b.total)}. Pada batas pengukuran Noctua, kipas melewati panel sebesar ${mm(-b.noctua.gap)}.`
-                  : `Dengan RAM ${mm(collision)}, tinggi efektif turun ke ${mm(b.total)}. Ada celah pada kedua batas pengukuran.`}
+                {active.gap < 0
+                  ? `Dengan RAM ${mm(collision)}, tinggi efektif pendingin mencapai ${mm(b.total)}. Pada batas ${sourceLabel} ${mm(boundary)}, kipas melewati panel sebesar ${mm(-active.gap)}.`
+                  : `Dengan RAM ${mm(collision)}, tinggi efektif turun ke ${mm(b.total)}. Celah terhadap batas ${sourceLabel} ${mm(boundary)} adalah ${mm(active.gap)}.`}
               </p>
               <dl className="readout">
                 <div>
@@ -374,11 +383,16 @@ export default function Landing({ profile: p }: { profile: Profile }) {
             </button>
           </div>
           <div className="collision-visual">
-            <Poster
-              id="collision-model"
-              image={collision === 35 ? "detail35" : "detail32"}
-              alt="Potongan melintang kipas dan batas panel casing"
-            />
+            <div id="collision-model" className="product-stage" data-stage="">
+              <svg className="collision-diagram" viewBox="0 0 420 320" role="img" aria-label={`Kipas ${mm(b.total)}. Batas ${sourceLabel} ${mm(boundary)}. ${active.status}, ${mm(active.gap,true)}.`}>
+                <path fill="#55585a" d="M48 148h112v132H48z"/>
+                <rect x="160" y={148-(b.total-168)*12} width="74" height={132+(b.total-168)*12} rx="5" fill="#343639" />
+                <path stroke="#ff6a2a" d={`M28 ${148-(boundary-168)*12}H396`}/>
+                {active.gap<0&&<rect x="160" y={148-(b.total-168)*12} width="74" height={-active.gap*12} fill="#ff4d50"/>}
+                <text x="28" y="78" fill="#ececea">Batas {sourceLabel} · {mm(boundary)}</text>
+                <text x="244" y="250" fill="#ececea">Kipas {mm(b.total)}</text>
+              </svg>
+            </div>
             <div className="technical detail-tag">
               PANEL SAMPING · DETAIL DIPERBESAR
             </div>

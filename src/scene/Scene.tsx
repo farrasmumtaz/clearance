@@ -159,19 +159,19 @@ function Projection({
   });
   return null;
 }
-function Guides({ r, p, height, detail, source }: View) {
+function Guides({ r, p, height, detail, source, allowOrbit }: View & { allowOrbit?:boolean }) {
   const { x, z, width, limits } = assembly(p, r);
   const key = source === "noctua" ? "noctua" : "asus";
   return detail ? (
     <>
       <div data-point={[x, r.total, 0]}>
-        <div className={"marker low " + (r.lift ? "hit" : "")}>
+        <div className={"marker low " + (r[key].gap < 0 ? "hit" : "")}>
           <span>Kipas &middot; {mm(r.total)}</span>
         </div>
       </div>
       <div data-point={[x - 14, limits[key], 0]}>
         <div className="marker left">
-          <span>Panel {key === "asus" ? "ASUS" : "Noctua"}</span>
+          <span>{allowOrbit === false ? "Batas" : "Panel"} {key === "asus" ? "ASUS" : "Noctua"}</span>
         </div>
       </div>
     </>
