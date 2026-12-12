@@ -26,7 +26,8 @@ function perforated() {
   return new T.MeshStandardMaterial({
     color: 0x303134,
     metalness: 0.08,
-    roughness: 0.72,
+    roughness: 0.64,
+    envMapIntensity: 1.15,
     map: t,
     alphaTest: 0.42,
     side: T.DoubleSide,
@@ -68,7 +69,8 @@ export function chassis(m: Library, p: Profile) {
     for (const s of [-1, 1]) {
       b.box(m.steel, [s * (w / 2 - 2), 0, 0], [4, h, 1], 0.48);
       b.box(m.steel, [0, s * (h / 2 - 2), 0], [w - 8, 4, 1], 0.48);
-      b.box(m.black, [s * (w / 2 - 2), 0, -1], [1, h - 2, 1]);
+      b.box(m.black, [s * (w / 2 - 2), 0, -1.6], [2.2, h - 2, 2.4], 0.34);
+      if (id === "left") b.box(m.anodized, [0, s * (h / 2 - 3), -1.5], [w - 12, 1.4, 2], 0.26);
       for (const a of [-1, 1])
         b.disc(
           m.anodized,

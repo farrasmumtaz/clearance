@@ -60,6 +60,6 @@ export function Lighting({studio, shot}:{studio:boolean;shot:ShotId}) {
     <hemisphereLight args={['#fffaf2','#a3a6ad',studio ? 0.42 : 0.66]} />
     <directionalLight position={[280,440,240]} intensity={studio ? 2.35 : 1.9} color="#fff5e8"/>
     <directionalLight position={[-240,130,-190]} intensity={studio ? 2.0 : 0.85} color="#f6f7fa"/>
-    <directionalLight position={[-155,130,450]} intensity={studio ? 0.35 : upright(shot) ? 1.15 : 0.62} />
+    <directionalLight position={[-155,130,450]} intensity={studio ? (upright(shot) ? 0.57 : 0.35) : upright(shot) ? 1.15 : 0.62} />
   </>;
 }
