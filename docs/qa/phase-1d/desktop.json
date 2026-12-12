@@ -1,0 +1,51 @@
+{
+  "width": 1440,
+  "height": 900,
+  "frames": [
+    {
+      "kind": "slow",
+      "activeFrames": 792,
+      "median": 33.30000000447035,
+      "p95": 34.19999999552965,
+      "p99": 54,
+      "fps": 30.03003002599866,
+      "calls": 90,
+      "triangles": 112862,
+      "geometries": 92,
+      "textures": 6
+    },
+    {
+      "kind": "reverse",
+      "activeFrames": 260,
+      "median": 33,
+      "p95": 49.79999999701977,
+      "p99": 86,
+      "fps": 30.303030303030305,
+      "calls": 90,
+      "triangles": 112862,
+      "geometries": 92,
+      "textures": 6
+    },
+    {
+      "kind": "interactive-tour",
+      "activeFrames": 136,
+      "median": 33.399999998509884,
+      "p95": 59.900000005960464,
+      "p99": 78.5,
+      "fps": 29.9401197618148,
+      "calls": 90,
+      "triangles": 112862,
+      "geometries": 96,
+      "textures": 6
+    }
+  ],
+  "metrics": {
+    "long": 99,
+    "scrollShiftSum": 0.01302695828242884,
+    "first": 4347.89999999851,
+    "driver": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "lcp": 980,
+    "cls": 0.008894591866533777
+  },
+  "errors": []
+}

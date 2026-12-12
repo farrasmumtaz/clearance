@@ -1,0 +1,45 @@
+{
+  "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "width": 1440,
+  "stats": {
+    "calls": 52,
+    "triangles": 97760,
+    "geometries": 51,
+    "textures": 5,
+    "ms": 91.5,
+    "times": [
+      1220.2000000029802
+    ]
+  },
+  "orbit": {
+    "frames": 110,
+    "median": 282.69999999552965,
+    "p95": 295.6000000014901,
+    "fps": 3.5373187124719245
+  },
+  "memory": [
+    [
+      56,
+      5
+    ],
+    [
+      56,
+      5
+    ],
+    [
+      56,
+      5
+    ],
+    [
+      56,
+      5
+    ],
+    [
+      56,
+      5
+    ]
+  ],
+  "errors": [],
+  "first": 1312,
+  "environmentMs": "23"
+}

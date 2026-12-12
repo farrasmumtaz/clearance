@@ -1,0 +1,15 @@
+id,model,dimension,value,unit,source_type,checked_on,url
+ap201,ASUS Prime AP201,outer_width,205,mm,spec,2026-12-12,https://www.asus.com/id/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/
+ap201,ASUS Prime AP201,outer_height,350,mm,spec,2026-12-12,https://www.asus.com/id/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/
+ap201,ASUS Prime AP201,outer_depth,460,mm,spec,2026-12-12,https://www.asus.com/id/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/
+ap201,ASUS Prime AP201,cooler_limit_asus,170,mm,spec,2026-12-12,https://www.asus.com/id/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/
+ap201,ASUS Prime AP201,cooler_limit_noctua,168.3,mm,sample,2026-12-12,https://www.noctua.at/en/expertise/blog/cpu-cooler-clearance-why-our-data-sometimes-deviates-from-the-case-manufacturers-specs
+d15g2,NH-D15 G2 dual fan,height,168,mm,spec,2026-12-12,https://www.noctua.at/en/products/nh-d15-g2/specifications
+d15g2,NH-D15 G2 dual fan,width,150,mm,spec,2026-12-12,https://www.noctua.at/en/products/nh-d15-g2/specifications
+d15g2,NH-D15 G2 dual fan,depth,152,mm,spec,2026-12-12,https://www.noctua.at/en/products/nh-d15-g2/specifications
+fan,NF-A14x25r G2,diameter_nominal,140,mm,spec,2026-12-12,https://www.noctua.at/en/products/nh-d15-g2/specifications
+fan,NF-A14x25r G2,thickness,25,mm,spec,2026-12-12,https://www.noctua.at/en/products/nh-d15-g2/specifications
+ram32,Generic reference,height,32,mm,reference,2026-12-12,https://www.noctua.at/en/support/faqs/how-can-i-ensure-both-case-and-ram-compatibility-with-my-nh-d15
+ram35,VENGEANCE DDR5 CMK,height,35,mm,spec,2026-12-12,https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions
+ram35,VENGEANCE DDR5 CMK,length,135,mm,spec,2026-12-12,https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions
+ram35,VENGEANCE DDR5 CMK,width,7,mm,spec,2026-12-12,https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions

@@ -1,0 +1,45 @@
+{
+  "driver": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1440,
+  "stats": {
+    "calls": 52,
+    "triangles": 97760,
+    "geometries": 51,
+    "textures": 5,
+    "ms": 1387,
+    "times": [
+      2579.7000000029802
+    ]
+  },
+  "orbit": {
+    "frames": 1801,
+    "median": 16.69999999552965,
+    "p95": 17,
+    "fps": 59.880239536987155
+  },
+  "memory": [
+    [
+      56,
+      5
+    ],
+    [
+      56,
+      5
+    ],
+    [
+      56,
+      5
+    ],
+    [
+      56,
+      5
+    ],
+    [
+      56,
+      5
+    ]
+  ],
+  "errors": [],
+  "first": 3967,
+  "environmentMs": "629"
+}
