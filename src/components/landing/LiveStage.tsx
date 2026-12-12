@@ -46,6 +46,8 @@ export function LiveStage({
     );
     let cached: { bounds: Bounds; documentTop: number }[] = [];
     let dirty = true;
+    let evidenceStart = Infinity;
+    let evidenceEnd = Infinity;
     let previous: Bounds | undefined;
     let active = false;
     const update = () => {
@@ -66,12 +68,18 @@ export function LiveStage({
             },
           };
         });
+        const evidence = element.querySelector("#data")?.getBoundingClientRect();
+        if (evidence) {
+          evidenceStart = evidence.top + pageY;
+          evidenceEnd = evidence.bottom + pageY;
+        }
         dirty = false;
       }
       const middle = scrollY + innerHeight * 0.52;
       let next: Bounds | undefined;
       let distance = Infinity;
       for (const { bounds, documentTop } of cached) {
+        if (middle >= evidenceStart && middle < evidenceEnd) break;
         if (documentTop + bounds.height <= scrollY + 80 || documentTop >= scrollY + innerHeight) continue;
         const score = Math.abs(documentTop + bounds.height / 2 - middle);
         if (score < distance) {

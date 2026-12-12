@@ -26,8 +26,8 @@ export function StoryCamera({story,detail}:{story:Story;detail:boolean}){
    }else if(story.slot==="anatomy-model"){
     const spread=easeWindow(t,0,.57),focus=easeWindow(t,.70,1);
     target.add(scratch.set(-62*spread,18*spread,76*spread)).lerp(scratch.set(20,-8,96),focus);
-    eye.set(365-190*spread,237+42*spread,810).lerp(scratch.set(535,195,560),focus);
-    span=560+(desktop?240:156)*spread;
+    eye.set(165+200*Math.sin(Math.PI*spread*.5),190+89*spread,830-20*spread).lerp(scratch.set(535,195,560),focus);
+    span=527+(desktop?273:189)*spread;
     span+=(310-span)*focus;
    }else{
     const settle=easeWindow(t,.06,.9);
@@ -36,14 +36,15 @@ export function StoryCamera({story,detail}:{story:Story;detail:boolean}){
     span=690-120*settle;
    }
   }else if(detail){
-   target.set(58.5,163,0);
-   eye.set(0,0,660);
+   const approach=easeWindow(t,0,.38);
+   target.set(55,151,0).lerp(scratch.set(58.5,163,0),approach);
+   eye.set(96,42,660).lerp(scratch.set(0,0,660),approach);
    span=125+30*(1-easeWindow(t,0,.38));
   }else{
-   const close=easeWindow(t,.03,.72);
-   target.set(8+37*close,79+12*close,0);
-   eye.set(560,290-120*close,530);
-   span=desktop?400-89*close:445-53*close;
+   const close=easeWindow(t,.05,.76);
+   target.set(20,96,8).lerp(scratch.set(45,91,0),close);
+   eye.set(535,560,-195).lerp(scratch.set(560,170,530),close);
+   span=310+(desktop?1:82)*close;
   }
   camera.position.copy(target).add(eye);
   camera.lookAt(target);
