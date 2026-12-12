@@ -39,12 +39,20 @@ export function poseAssembly(h:Hardware,story:Story,frontZ:number,width:number){
 const anchors=[
  ["ap201",[155,-117,90]],["heatsink",[-26,45,148]],["front",[12,4,32]],["ram",[0,-28,22]],["motherboard",[-73,-90,5]]
 ] as const;
+const cache = new WeakMap<SVGSVGElement, { hardware: Hardware; point: Vector3; nodes: { group: SVGGElement|null; path: SVGPathElement|null; box: SVGGElement|null; previous: string }[]; objects: (Object3D|undefined)[] }>();
 export function projectLabels(h:Hardware,overlay:SVGSVGElement|null,camera:Camera,width:number,height:number,selected:number){
  if(!overlay)return;
- h.root.updateMatrixWorld(true);
- const point=new Vector3();
+ let state=cache.get(overlay);
+ if(!state || state.hardware!==h){
+  state={hardware:h,point:new Vector3(),objects:anchors.map(([name])=>h.root.getObjectByName(name)),nodes:anchors.map((_,i)=>{
+   const group=overlay.querySelector<SVGGElement>('[data-label="'+i+'"]');
+   return {group,path:group?.querySelector("path")??null,box:group?.querySelector("g")??null,previous:""};
+  })};
+  cache.set(overlay,state);
+ }
+ const {point,objects,nodes}=state;
  const points=anchors.flatMap(([name,local],index)=>{
-  const object=name==="ram"?h.modules.find(module=>module.visible):h.root.getObjectByName(name);
+  const object=name==="ram"?h.modules.find(module=>module.visible):objects[index];
   if(!object?.visible||(width<560&&index!==selected))return [];
   point.set(local[0],local[1],local[2]);
   object.localToWorld(point);point.project(camera);
@@ -53,12 +61,15 @@ export function projectLabels(h:Hardware,overlay:SVGSVGElement|null,camera:Camer
  });
  const labels=layoutLabels(points,width,height);
  for(let i=0;i<5;i++){
-  const group=overlay.querySelector<SVGGElement>('[data-label="'+i+'"]');
+  const node=nodes[i];
   const label=labels.find(v=>v.index===i);
-  if(!group)continue;
-  group.style.display=label?"":"none";
+  if(!node.group)continue;
+  const signature=label?[label.ax,label.ay,label.x,label.y].map(Math.round).join(","):"hidden";
+  if(node.previous===signature)continue;
+  node.previous=signature;
+  node.group.style.display=label?"":"none";
   if(!label)continue;
-  group.querySelector("path")?.setAttribute("d",`M${label.ax} ${label.ay}L${label.x+46} ${label.y}`);
-  group.querySelector("g")?.setAttribute("transform",`translate(${label.x},${label.y-12})`);
+  node.path?.setAttribute("d",`M${label.ax} ${label.ay}L${label.x+46} ${label.y}`);
+  node.box?.setAttribute("transform",`translate(${label.x},${label.y-12})`);
  }
 }
