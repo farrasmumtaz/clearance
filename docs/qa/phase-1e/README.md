@@ -1,0 +1,7 @@
+# CLEARANCE Phase 1E
+
+## Baseline
+
+Rujukan kode Phase 1D adalah commit `95fc74a`. Jalankan `npm.cmd run build`, lalu server produksi di port 3260. `node tests/phase-1e-profile.mjs` menggunakan Chrome headless, DPR 1, cache per viewport, tiga repetisi dan tujuh skenario. Gunakan `CLEARANCE_URL` untuk server lain dan `QA_STAGE=after` untuk pengukuran akhir. Skrip mengirim input wheel native pada jadwal tersendiri dan mencatat scroll serta rAF secara independen. Penghitung WebGL mencatat submission yang memanggil drawElements, sehingga mengukur cadence CPU, bukan presentasi monitor atau GPU time. P95 dan P99 memakai sampel tanpa membuang interval panjang. Statistik geometri berasal dari renderer.info. CDP mengukur ScriptDuration, LayoutDuration, RecalcStyleDuration dan TaskDuration. Dropped frame adalah estimasi interval yang terlewat ketika ada submission, sehingga jeda demand juga dapat masuk estimasi. Idle sengaja tidak dirender. Sesi mengukur burst 1,4 detik per repetisi, sehingga tail latency bersifat deskriptif.
+
+Pada trial awal 1440 px, scroll lambat menghasilkan 44 submission WebGL, 85 callback rAF dan 14 input wheel. Pergantian RAM mendekati 60 FPS dan idle menghasilkan nol submission. Biaya layout lebih menonjol pada fast scroll daripada slow scroll. Bukti ini memprioritaskan lifecycle slot dan pekerjaan per frame, tetapi belum mengatribusikan keterlambatan secara eksklusif ke CPU atau GPU. Jalur SwiftShader dipisah dari Intel UHD. Tidak ada perekaman video ketika mengukur interval.

@@ -5,3 +5,7 @@ next-env.d.ts
 test-results/
 playwright-report/
 .env*
+docs/qa/phase-1e/**/*.webm
+docs/qa/phase-1e/**/*.mp4
+docs/qa/phase-1e/export/
+docs/qa/phase-1e/performance/*.trace.json
