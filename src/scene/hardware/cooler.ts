@@ -26,7 +26,7 @@ function brushed(m: Library) {
   map.needsUpdate = true;
   mat.roughnessMap = map;
   mat.bumpMap = map;
-  mat.bumpScale = 0.014;
+  mat.bumpScale = 0.009;
   return mat;
 }
 function sheet(width: number, depth: number, lower: boolean) {

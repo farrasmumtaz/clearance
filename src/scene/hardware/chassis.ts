@@ -23,7 +23,7 @@ function perforated() {
   t.magFilter = T.LinearFilter;
   t.anisotropy = 4;
   t.needsUpdate = true;
-  return new T.MeshStandardMaterial({
+  const material = new T.MeshStandardMaterial({
     color: 0x303134,
     metalness: 0.08,
     roughness: 0.64,
@@ -34,6 +34,19 @@ function perforated() {
     depthWrite: true,
     alphaToCoverage: true,
   });
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <alphatest_fragment>",
+      `#ifdef USE_MAP
+      vec2 footprint = fwidth(vMapUv);
+      float distant = smoothstep(0.055, 0.18, max(footprint.x, footprint.y));
+      diffuseColor.rgb *= mix(1.0, 0.73, distant);
+      diffuseColor.a = mix(diffuseColor.a, 1.0, distant);
+      #endif
+      #include <alphatest_fragment>`,
+    );
+  };
+  return material;
 }
 export function chassis(m: Library, p: Profile) {
   const dims: XYZ = [
